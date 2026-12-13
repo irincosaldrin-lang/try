@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Past Till — Budget-friendly Pastil, Premium-quality Taste</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍃</text></svg>" />
+  <meta name="description" content="Past Till: sweet savory pastil meals and drinks in Bagong Silangan, Quezon City. Cash on Delivery only." />
+
+  <!-- Fonts: Poppins (headings) + Nunito Sans (body), both sans-serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ===== Customer login overlay (name only, shown before the site opens) ===== -->
+  <div class="login-overlay" id="loginOverlay" hidden>
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="login-wordmark">Past Till</span>
+      </div>
+      <p class="login-eyebrow">QUEZON CITY / FILIPINO PASTIL</p>
+      <h1>Good food. Good value.<br />Let's call you by name.</h1>
+      <p class="login-sub">No email, no password — just tell us your name so we can greet you and prepare your order.</p>
+      <label class="field">
+        <span>Your name</span>
+        <input type="text" id="loginNameInput" maxlength="40" placeholder="e.g. Maria Santos" autocomplete="off" />
+        <small class="field-error" id="loginError" hidden>Please enter your name first.</small>
+      </label>
+      <button class="btn btn-gold btn-block" id="loginContinue">Continue <span aria-hidden="true">↗</span></button>
+      <p class="login-note">Cash on Delivery only · Serves Bagong Silangan, Batasan &amp; Litex</p>
+    </div>
+  </div>
+
+  <!-- ===== Customer app shell ===== -->
+  <div class="app-shell" id="appShell">
+
+    <header class="topbar" id="topbar">
+      <div class="wrap topbar-inner">
+        <a class="wordmark" href="#/home">
+          <span>Past Till</span>
+        </a>
+        <nav class="topnav" id="topnavLinks">
+          <a href="#/home" data-nav="home">Home</a>
+          <a href="#/menu" data-nav="menu">Order Now</a>
+          <a href="#/location" data-nav="location">Location</a>
+          <a href="#/orders" data-nav="orders">My Orders</a>
+        </nav>
+        <div class="topbar-actions">
+          <span class="greeting" id="topGreeting"></span>
+          <a href="#/cart" class="cart-btn" aria-label="Open cart">
+            <span class="cart-icon">🛒</span>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </a>
+          <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile drawer menu -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="drawer" id="drawer" hidden>
+      <div class="drawer-head">
+        <strong>Past Till</strong>
+        <button class="drawer-close" id="drawerClose" aria-label="Close menu">✕</button>
+      </div>
+      <nav class="drawer-links">
+        <a href="#/home">🏠 Home</a>
+        <a href="#/menu">🍛 Order Now</a>
+        <a href="#/location">📍 Location</a>
+        <a href="#/cart">🛒 Cart</a>
+        <a href="#/orders">🧾 My Orders</a>
+      </nav>
+      <div class="drawer-foot">
+        <p>Cash on Delivery only</p>
+        <a href="#/admin/login" class="drawer-admin">Admin ↗</a>
+      </div>
+    </aside>
+
+    <main id="view" class="view"></main>
+
+    <footer class="site-footer" id="siteFooter">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo"><strong>Past Till</strong></div>
+          <p>Good food. Good value.</p>
+        </div>
+        <div class="footer-col">
+          <h4>FIND US</h4>
+          <p>Eagle Street, Sitio Veterans, Barangay Bagong Silangan,<br />Quezon City 1119</p>
+        </div>
+        <div class="footer-col">
+          <h4>PAYMENT</h4>
+          <p>Cash on Delivery only</p>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <a href="#/admin/login" class="admin-link">Admin ↗</a>
+        <small>© <span id="year"></span> Past Till · Bagong Silangan, Quezon City</small>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Detail lightbox / mobile bottom-sheet root -->
+  <div id="modalRoot"></div>
+  <!-- Full-size photo viewer root -->
+  <div id="photoRoot"></div>
+  <!-- Toast root -->
+  <div class="toast-root" id="toastRoot"></div>
+
+  <!-- Firebase compat SDK (UMD) — works from a local file or a host -->
+  <script src="https://fastly.jsdelivr.net/npm/firebase@10.12.2/compat/app/dist/index.umd.min.js"></script>
+  <script src="https://fastly.jsdelivr.net/npm/firebase@10.12.2/compat/firestore/dist/index.umd.min.js"></script>
+
+  <!-- App scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

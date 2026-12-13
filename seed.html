@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Past Till — Firestore Seed Tool</title>
+  <style>
+    body { font-family: "Poppins", "Nunito Sans", system-ui, sans-serif; background: #fbf3e3; color: #463627; margin: 0; padding: 40px; }
+    .card { max-width: 520px; margin: 0 auto; background: #fff; border-radius: 18px; padding: 30px; box-shadow: 0 10px 28px rgba(92,52,24,.12); }
+    h1 { color: #6e4020; font-size: 24px; }
+    button { background: #f2b13d; color: #5c3410; border: none; border-radius: 999px; padding: 13px 24px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    button:disabled { opacity: .5; }
+    pre { background: #f4ecdc; padding: 14px; border-radius: 10px; font-size: 12.5px; white-space: pre-wrap; }
+    .ok { color: #235b37; font-weight: 700; } .err { color: #a83a2e; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🌱 Past Till Firestore Seed Tool</h1>
+    <p>One click writes the 11 menu items (with stock levels) and the admin login document into your Firestore database.</p>
+    <ol>
+      <li>Fill your web config in <code>js/firebase.js</code> first.</li>
+      <li>Open this page, then click the button below.</li>
+      <li>Open Firestore in the Firebase Console — you should see <code>menu</code> and <code>admin</code>.</li>
+    </ol>
+    <button id="seedBtn">Seed Firestore now</button>
+    <pre id="out">Waiting…</pre>
+  </div>
+
+  <script src="https://fastly.jsdelivr.net/npm/firebase@10.12.2/compat/app/dist/index.umd.min.js"></script>
+  <script src="https://fastly.jsdelivr.net/npm/firebase@10.12.2/compat/firestore/dist/index.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/firebase.js"></script>
+  <script>
+    const out = document.getElementById("out");
+    document.getElementById("seedBtn").addEventListener("click", async () => {
+      out.textContent = "Seeding…";
+      try {
+        const mode = await DB.init();
+        if (mode === "local" || mode === "local-fallback") {
+          out.className = "err";
+          out.textContent = "Firebase config is empty. Paste your project's web config into js/firebase.js, refresh, then seed again.";
+          return;
+        }
+        await DB.seedMenu();
+        out.className = "ok";
+        out.textContent = "Done! Wrote " + PT_SEED_MENU.length + " menu items + admin/main to Firestore.\nAdmin login → name: admin, password: pasttil123";
+      } catch (err) {
+        out.className = "err";
+        out.textContent = "Error: " + err.message + "\nCheck Firestore security rules (firestore.rules) and that the database is enabled.";
+      }
+    });
+  </script>
+</body>
+</html>
